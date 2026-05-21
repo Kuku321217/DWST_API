@@ -732,7 +732,28 @@
       <div class="divider"></div>
 
                   <!-- Full Spectra Table -->
-      <h3 style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em">Complete Response Spectra Table (5% Damping)</h3>
+      <h3 style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em">
+        <input type="checkbox" id="enableSpectraEditing" style="margin-right:8px;cursor:pointer;"/>
+        <label for="enableSpectraEditing" style="cursor:pointer;font-size:13px;">Response Spectrum Table (5% Damping)</label>
+      </h3>
+      <div style="margin-bottom:12px;font-size:12px;color:var(--muted);">
+        <span style="margin-right:12px;">📝 Editable Spectrum: Click any cell to edit. Values are used for interpolating accelerations at Ti, Tc, and Tv.</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;align-items:center;">
+        <button id="saveSpectraBtn" onclick="saveSpectraData()" 
+          style="background:var(--accent2);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;">
+          💾 Save
+        </button>
+        <button id="exportSpectraCSV" onclick="exportSpectraToCSV()" 
+          style="background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;">
+          📊 Export CSV
+        </button>
+        <button id="resetSpectraBtn" onclick="resetSpectraToDefault()" 
+          style="background:var(--bg3);color:var(--text);border:1px solid var(--border);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;">
+          🔄 Reset to Default
+        </button>
+        <span id="saveStatus" style="margin-left:10px;font-size:12px;color:var(--accent2);display:none;">✓ Saved</span>
+      </div>
       <div style="overflow-x:auto">
         <table class="result-table" id="spectraInputTable">
           <thead>
@@ -6244,6 +6265,174 @@ console.log('%cThis application requires an active internet connection and canno
   });
   
 })();
+
+</script>
+
+<script>
+
+// ═══════════════════════════════════════════════════════════════
+// RESPONSE SPECTRUM TABLE - AUTO-SAVE FUNCTIONALITY
+// ═══════════════════════════════════════════════════════════════
+
+// Load saved spectra data on page load
+function loadSpectraData() {
+  const savedData = localStorage.getItem('responseSpectraData');
+  if (savedData) {
+    try {
+      const data = JSON.parse(savedData);
+      console.log('Loading saved spectra data:', data.length, 'rows');
+      
+      // Populate the table with saved values
+      data.forEach((row, index) => {
+        const periodInput = document.getElementById(`spectra_period_${index}`);
+        const obeInput = document.getElementById(`spectra_obe_h_${index}`);
+        const sseInput = document.getElementById(`spectra_sse_h_${index}`);
+        
+        if (periodInput) periodInput.value = row.period;
+        if (obeInput) obeInput.value = row.obe_h;
+        if (sseInput) sseInput.value = row.sse_h;
+      });
+      
+      // Trigger recalculation if function exists
+      if (typeof updateSpectraCalculations === 'function') {
+        updateSpectraCalculations();
+      }
+      
+      showSaveStatus('Data loaded from previous session', 3000);
+    } catch (e) {
+      console.error('Error loading saved spectra data:', e);
+    }
+  }
+}
+
+// Save spectra data to localStorage
+function saveSpectraData() {
+  const data = [];
+  let index = 0;
+  
+  // Collect all spectra values
+  while (true) {
+    const periodInput = document.getElementById(`spectra_period_${index}`);
+    const obeInput = document.getElementById(`spectra_obe_h_${index}`);
+    const sseInput = document.getElementById(`spectra_sse_h_${index}`);
+    
+    if (!periodInput || !obeInput || !sseInput) break;
+    
+    data.push({
+      period: parseFloat(periodInput.value) || 0,
+      obe_h: parseFloat(obeInput.value) || 0,
+      sse_h: parseFloat(sseInput.value) || 0
+    });
+    
+    index++;
+  }
+  
+  // Save to localStorage
+  localStorage.setItem('responseSpectraData', JSON.stringify(data));
+  localStorage.setItem('responseSpectraData_timestamp', new Date().toISOString());
+  
+  console.log('Saved spectra data:', data.length, 'rows');
+  showSaveStatus('✓ Saved successfully!', 2000);
+}
+
+// Auto-save on input change (debounced)
+let autoSaveTimeout;
+function autoSaveSpectraData() {
+  clearTimeout(autoSaveTimeout);
+  autoSaveTimeout = setTimeout(() => {
+    saveSpectraData();
+  }, 1000); // Auto-save 1 second after last change
+}
+
+// Show save status message
+function showSaveStatus(message, duration = 2000) {
+  const status = document.getElementById('saveStatus');
+  if (status) {
+    status.textContent = message;
+    status.style.display = 'inline';
+    setTimeout(() => {
+      status.style.display = 'none';
+    }, duration);
+  }
+}
+
+// Export spectra to CSV
+function exportSpectraToCSV() {
+  const data = [];
+  let index = 0;
+  
+  // Collect all spectra values
+  while (true) {
+    const periodInput = document.getElementById(`spectra_period_${index}`);
+    const obeInput = document.getElementById(`spectra_obe_h_${index}`);
+    const sseInput = document.getElementById(`spectra_sse_h_${index}`);
+    
+    if (!periodInput || !obeInput || !sseInput) break;
+    
+    data.push({
+      period: parseFloat(periodInput.value) || 0,
+      obe_h: parseFloat(obeInput.value) || 0,
+      sse_h: parseFloat(sseInput.value) || 0
+    });
+    
+    index++;
+  }
+  
+  // Create CSV content
+  let csv = 'Period (sec),OBE/OLE Horizontal (g),SSE/CLE Horizontal (g)\n';
+  data.forEach(row => {
+    csv += `${row.period},${row.obe_h},${row.sse_h}\n`;
+  });
+  
+  // Download CSV file
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Response_Spectrum_${new Date().toISOString().split('T')[0]}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(url);
+  
+  showSaveStatus('✓ CSV exported!', 2000);
+}
+
+// Reset to default values
+function resetSpectraToDefault() {
+  if (confirm('Are you sure you want to reset the Response Spectrum Table to default values? This will overwrite any saved data.')) {
+    localStorage.removeItem('responseSpectraData');
+    localStorage.removeItem('responseSpectraData_timestamp');
+    location.reload();
+  }
+}
+
+// Attach auto-save to all spectra inputs
+function attachAutoSaveToSpectraInputs() {
+  let index = 0;
+  while (true) {
+    const periodInput = document.getElementById(`spectra_period_${index}`);
+    const obeInput = document.getElementById(`spectra_obe_h_${index}`);
+    const sseInput = document.getElementById(`spectra_sse_h_${index}`);
+    
+    if (!periodInput || !obeInput || !sseInput) break;
+    
+    // Add auto-save event listeners
+    periodInput.addEventListener('input', autoSaveSpectraData);
+    obeInput.addEventListener('input', autoSaveSpectraData);
+    sseInput.addEventListener('input', autoSaveSpectraData);
+    
+    index++;
+  }
+  console.log(`Attached auto-save to ${index} spectra rows`);
+}
+
+// Initialize on page load
+window.addEventListener('DOMContentLoaded', () => {
+  loadSpectraData();
+  attachAutoSaveToSpectraInputs();
+});
+
 
 </script>
 </body>
