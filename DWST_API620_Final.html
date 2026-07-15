@@ -2922,19 +2922,23 @@ BC1-BC3: 0.6 + 18/Ω² − 0.3/Ω³</div>
         <div class="field"><label>WEP Thickness</label><input id="w_wep_t" type="number" step="1" value="12" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
         <div class="field"><label>No. of WEPs</label><input id="w_wep_N" type="number" step="1" value="144" oninput="computeWeightSummary()"></div>
         <div class="field"><label>CR Outer Tank Diameter</label><input id="w_cr_D" type="number" step="0.1" value="47" oninput="computeWeightSummary()"><span class="unit">m</span></div>
-        <div class="field"><label>CR Shell Height</label><input id="w_cr_shellH" type="number" step="100" value="1000" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>CR Shell Height</label><input id="w_cr_shellH" type="number" step="100" value="800" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
         <div class="field"><label>CR Shell Thickness</label><input id="w_cr_shellT" type="number" step="1" value="40" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
-        <div class="field"><label>CR Roof Length</label><input id="w_cr_roofL" type="number" step="100" value="1000" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>CR Roof Length</label><input id="w_cr_roofL" type="number" step="100" value="850" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
         <div class="field"><label>CR Roof Thickness</label><input id="w_cr_roofT" type="number" step="1" value="40" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
-        <div class="field"><label>Anchor Strap Length</label><input id="w_cr_anchorL" type="number" step="100" value="5000" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
-        <div class="field"><label>Anchor Strap Thickness</label><input id="w_cr_anchorT" type="number" step="1" value="16" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>Roof Annular Plate Width</label><input id="w_cr_annW" type="number" step="10" value="850" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>Roof Annular Plate Thickness</label><input id="w_cr_annT" type="number" step="1" value="20" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>Anchor Strap Length</label><input id="w_cr_anchorL" type="number" step="100" value="880" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>Anchor Strap Thickness</label><input id="w_cr_anchorT" type="number" step="1" value="20" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>Anchor Strap Width</label><input id="w_cr_anchorW" type="number" step="10" value="150" oninput="computeWeightSummary()"><span class="unit">mm</span></div>
+        <div class="field"><label>No. of Anchor Straps</label><input id="w_cr_anchorN" type="number" step="1" value="144" oninput="computeWeightSummary()"></div>
       </div>
       <div class="divider"></div>
       <table class="result-table">
         <thead><tr><th>Component</th><th>Weight</th><th>Unit</th></tr></thead>
         <tbody>
           <tr><td class="label">Wall Embedment Plates</td><td class="value"><span id="w_res_wt_wep">44560.4</span></td><td>kg</td></tr>
-          <tr><td class="label">Compression Ring incl. Anchor</td><td class="value"><span id="w_res_wt_CR">185454.5</span></td><td>kg</td></tr>
+          <tr><td class="label">Compression Ring incl. Anchor</td><td class="value"><span id="w_res_wt_CR">103587.0</span></td><td>kg</td></tr>
         </tbody>
       </table>
     </div>
@@ -2958,12 +2962,12 @@ BC1-BC3: 0.6 + 18/Ω² − 0.3/Ω³</div>
     </div>
   </div>
 
-  <!-- Resilient Blanket, Perlite, Roof Liner, Anchor Strap Box -->
+  <!-- Resilient Blanket, Perlite, Roof Liner -->
   <div class="section">
-    <div class="section-header"><div class="section-num">4b</div><h2>7.4b Insulation, Roof Liner &amp; Anchor Strap Box</h2></div>
+    <div class="section-header"><div class="section-num">4b</div><h2>7.4b Insulation &amp; Roof Liner</h2></div>
     <div class="section-body">
       <div class="info-banner" style="margin-bottom:14px">
-        These items correspond to Sheet 7 rows 60–97 of the reference Excel. Resilient blanket wraps the inner tank shell; perlite fills the annular gap; roof liner = 1.25 × dome roof weight; anchor strap box uses 20″ Sch.80 unit weight.
+        These items correspond to Sheet 7 rows 60–95 of the reference Excel. Resilient blanket wraps the inner tank shell; perlite fills the annular gap; roof liner = 1.25 × dome roof weight.
       </div>
       <div class="grid-4">
         <div class="field"><label>Resilient Blanket Density</label><input id="w_blanket_rho" type="number" step="1" value="16" oninput="computeWeightSummary()"><span class="unit">kg/m³</span></div>
@@ -2985,7 +2989,6 @@ BC1-BC3: 0.6 + 18/Ω² − 0.3/Ω³</div>
           <tr><td class="label">Perlite Insulation</td><td class="value"><span id="w_res_wt_perlite">148192.3</span></td><td>kg</td><td>(π/4)·H·(OD²−(OD−2t)²)·ρ</td></tr>
           <tr><td class="label">Domed Area of Roof</td><td class="value"><span id="w_res_dome_area">1859.51</span></td><td>m²</td><td>2π·R_crown·L1</td></tr>
           <tr><td class="label">Roof Liner Plate (×1.25 margin)</td><td class="value"><span id="w_res_wt_roofliner">91232.1</span></td><td>kg</td><td>1.25 × dome area × t × ρ</td></tr>
-          <tr><td class="label">Anchor Strap Box</td><td class="value"><span id="w_res_wt_anchor_box">136923.6</span></td><td>kg</td><td>311.19 × 5 × N (20″ Sch.80)</td></tr>
         </tbody>
       </table>
     </div>
@@ -2996,7 +2999,7 @@ BC1-BC3: 0.6 + 18/Ω² − 0.3/Ω³</div>
     <div class="section-header"><div class="section-num">5</div><h2>7.5 Weight Summary</h2></div>
     <div class="section-body">
       <div class="info-banner" style="margin-bottom:14px">
-        🔗 Shell weight linked from <strong>Tab 2</strong>. Stiffener weights (intermediate + top) linked from <strong>Tab 5</strong>. Annular and bottom plate weights include <strong>20% margin</strong>. Resilient blanket, perlite, roof liner and anchor strap box added per Sheet 7.
+        🔗 Shell weight linked from <strong>Tab 2</strong>. Stiffener weights (intermediate + top) linked from <strong>Tab 5</strong>. Annular and bottom plate weights include <strong>20% margin</strong>. Resilient blanket, perlite and roof liner added per Sheet 7.
       </div>
       <h3 style="font-size:13px;font-weight:600;color:var(--muted);margin:4px 0 10px;text-transform:uppercase;letter-spacing:.06em">Structural Annular &amp; Bottom Plate (computed on Tab 2 § 2.2/2.3 — shown here ×1.2 for summary)</h3>
       <div class="grid-4">
@@ -3015,17 +3018,16 @@ BC1-BC3: 0.6 + 18/Ω² − 0.3/Ω³</div>
           <tr><td class="label">Weight of Top Stiffener</td><td class="value"><span id="ws_top_stiff">14504.8</span></td><td>from Tab 5 § 5.8</td></tr>
           <tr><td class="label">Weight of Annular Plate</td><td class="value"><span id="ws_ann">23250.8</span></td><td>+20% margin</td></tr>
           <tr><td class="label">Weight of Bottom Plate</td><td class="value"><span id="ws_bot">105144.1</span></td><td>+20% margin</td></tr>
-          <tr><td class="label">Weight of Anchor Straps</td><td class="value"><span id="ws_anchor">92727.2</span></td><td></td></tr>
+          <tr><td class="label">Weight of Anchor Straps</td><td class="value"><span id="ws_anchor">2984.3</span></td><td></td></tr>
           <tr><td class="label">Weight of TCP incl. Secondary Bottom</td><td class="value"><span id="ws_TCP">124157.1</span></td><td></td></tr>
           <tr><td class="label">Weight of Shell Liner Plate</td><td class="value"><span id="ws_liner_sh">126920.4</span></td><td></td></tr>
           <tr><td class="label">Weight of Bottom Liner Plate</td><td class="value"><span id="ws_liner_bt">68096.6</span></td><td></td></tr>
           <tr><td class="label">Weight of Roof Liner Plate</td><td class="value"><span id="ws_liner_roof">91232.1</span></td><td>= 1.25 × Dome roof weight</td></tr>
           <tr><td class="label">Wall Embedment Plates</td><td class="value"><span id="ws_wep">44560.4</span></td><td></td></tr>
-          <tr><td class="label">Compression Ring incl. Anchor</td><td class="value"><span id="ws_CR">185454.5</span></td><td></td></tr>
+          <tr><td class="label">Compression Ring incl. Anchor</td><td class="value"><span id="ws_CR">103587.0</span></td><td></td></tr>
           <tr><td class="label">Suspended Deck</td><td class="value"><span id="ws_deck">7654.0</span></td><td></td></tr>
           <tr><td class="label">Resilient Blanket</td><td class="value"><span id="ws_blanket">16319.9</span></td><td>π·D_inner·H_inner·ρ_blanket·t_blanket</td></tr>
           <tr><td class="label">Perlite Insulation</td><td class="value"><span id="ws_perlite">148192.3</span></td><td>annular volume × ρ_perlite</td></tr>
-          <tr><td class="label">Anchor Strap Box</td><td class="value"><span id="ws_anchor_box">136923.6</span></td><td>311.19 × 5 × N_anchors (Sch.80)</td></tr>
           <tr style="background:rgba(0,201,167,0.12);font-weight:700">
             <td class="label" style="font-size:14px">GRAND TOTAL</td>
             <td class="value" style="font-size:18px;color:var(--accent2)"><span id="ws_grand">1410928</span></td>
@@ -4986,8 +4988,8 @@ function computeSeismic() {
   // Anchor straps — Excel K84 = '4_Anchor'!D15 = W·t·N·5·10⁻⁶·ρ
   //   W = strap width (120 mm), t = strap thickness (16 mm), N = strap count,
   //   5 = straps-per-anchor group, ρ = steel density (7850 kg/m³).
-  // (The Tab 7 ws_anchor span is a separate ring-model figure; the seismic Ws
-  //  uses the strap-box weight per the Excel.)
+  // The Tab 7 ws_anchor span now shows this same foundational strap (4_Anchor!D15);
+  // the seismic Ws uses the foundational anchor-strap weight per the Excel.
   const anchN   = parseFloat(document.getElementById('w_anchor_N')?.value) || 144;
   const anchW   = 120, anchT = 16, anchRho = 7850;
   const wt_anchor_straps = anchW * anchT * anchN * 5 * 1e-6 * anchRho;   // kg (K84)
@@ -7313,14 +7315,18 @@ function computeWeightSummary() {
 
   // ── Compression ring ──
   const cr_D_m        = parseFloat(document.getElementById('w_cr_D').value)        || 47;
-  const cr_shellH_mm  = parseFloat(document.getElementById('w_cr_shellH').value)   || 1000;
+  const cr_shellH_mm  = parseFloat(document.getElementById('w_cr_shellH').value)   || 800;
   const cr_shellT_mm  = parseFloat(document.getElementById('w_cr_shellT').value)   || 40;
-  const cr_roofL_mm   = parseFloat(document.getElementById('w_cr_roofL').value)    || 1000;
+  const cr_roofL_mm   = parseFloat(document.getElementById('w_cr_roofL').value)    || 850;
   const cr_roofT_mm   = parseFloat(document.getElementById('w_cr_roofT').value)    || 40;
-  const cr_anchorL_mm = parseFloat(document.getElementById('w_cr_anchorL').value)  || 1000;
-  const cr_anchorT_mm = parseFloat(document.getElementById('w_cr_anchorT').value)  || 25;
+  const cr_annW_mm    = parseFloat(document.getElementById('w_cr_annW').value)     || 850;
+  const cr_annT_mm    = parseFloat(document.getElementById('w_cr_annT').value)     || 20;
+  const cr_anchorL_mm = parseFloat(document.getElementById('w_cr_anchorL').value)  || 880;
+  const cr_anchorT_mm = parseFloat(document.getElementById('w_cr_anchorT').value)  || 20;
+  const cr_anchorW_mm = parseFloat(document.getElementById('w_cr_anchorW').value)  || 150;
+  const cr_anchorN    = parseFloat(document.getElementById('w_cr_anchorN').value)  || 144;
 
-  // ── Resilient blanket, perlite, roof liner, anchor strap box ──
+  // ── Resilient blanket, perlite, roof liner ──
   const blanket_rho    = parseFloat(document.getElementById('w_blanket_rho')?.value)  || 16;
   const blanket_t      = parseFloat(document.getElementById('w_blanket_t')?.value)    || 0.39;
   const perlite_OD_m   = parseFloat(document.getElementById('w_perlite_OD')?.value)   || 88;
@@ -7330,7 +7336,6 @@ function computeWeightSummary() {
   const dome_crown_fac = parseFloat(document.getElementById('w_dome_crown')?.value)   || 1;
   const dome_t_mm      = parseFloat(document.getElementById('w_dome_t')?.value)       || 5;
   const dome_rho       = parseFloat(document.getElementById('w_dome_rho')?.value)     || 7850;
-  const anchor_N_wb    = parseFloat(document.getElementById('w_anchor_N')?.value)     || 144;
 
   // ── Suspended deck ──
   const D_inner_mm    = parseFloat(document.getElementById('D_mm').value) || 45000;
@@ -7376,14 +7381,17 @@ function computeWeightSummary() {
   // Excel: weight = N × (H_m × wep_W_mm×1e-3 × wep_t_mm×1e-3) × rho
   const wt_wep = wep_N * wep_H_m * (wep_W_mm * 1e-3) * (wep_t_mm * 1e-3) * rhoS;
 
-  // Compression ring components
-  // Shell part: ring = π×D × shellH × shellT  [in mm, convert to m³ via ×1e-9, then ×ρ]
-  const wt_cr_shell  = Math.PI * (cr_D_m * 1000) * cr_shellH_mm  * cr_shellT_mm  * 1e-9 * rhoS;
-  // Roof part (inclined/flat annular): π×D × roofL × roofT
-  const wt_cr_roof   = Math.PI * (cr_D_m * 1000) * cr_roofL_mm   * cr_roofT_mm   * 1e-9 * rhoS;
-  // Anchor straps: π×D × anchorL × anchorT
-  const wt_cr_anchor = Math.PI * (cr_D_m * 1000) * cr_anchorL_mm * cr_anchorT_mm * 1e-9 * rhoS;
-  const wt_CR_total  = wt_cr_shell + wt_cr_roof + wt_cr_anchor;
+  // Compression ring components — mirror Excel 7_Weight K51–K54, total K97.
+  // Shell part (K51):  π × D × H × t × 1e-6 × ρ   [D in m, H,t in mm]
+  const wt_cr_shell  = Math.PI * cr_D_m * cr_shellH_mm * cr_shellT_mm * 1e-6 * rhoS;
+  // Roof part (K52):   π × (D − roofL·0.5·1e-3) × roofL × roofT × 1e-6 × ρ
+  const wt_cr_roof   = Math.PI * (cr_D_m - cr_roofL_mm * 0.5 * 1e-3) * cr_roofL_mm * cr_roofT_mm * 1e-6 * rhoS;
+  // Roof anchor strap (K53): L × t × W × ρ × 1e-9 × N   [all mm]
+  const wt_cr_anchor = cr_anchorL_mm * cr_anchorT_mm * cr_anchorW_mm * rhoS * 1e-9 * cr_anchorN;
+  // Roof annular plate (K54): π × (D − annW·0.5·1e-3) × annW × annT × 1e-6 × ρ
+  const wt_cr_annular = Math.PI * (cr_D_m - cr_annW_mm * 0.5 * 1e-3) * cr_annW_mm * cr_annT_mm * 1e-6 * rhoS;
+  // Total incl. Roof Annular Plate, with 5% margin (K97 = (K51+K52+K53+K54)·1.05)
+  const wt_CR_total  = (wt_cr_shell + wt_cr_roof + wt_cr_anchor + wt_cr_annular) * 1.05;
 
   // Suspended deck (aluminium) – full disc
   // Excel K55 = π/4 × D² × t × ρ_Al  [mm → kg: ×1e-9]
@@ -7411,8 +7419,7 @@ function computeWeightSummary() {
   // Roof liner = 1.25 × dome base weight (Excel K90 = W42 * 1.25)
   const wt_roof_liner = dome_base_wt * 1.25;
 
-  // Anchor strap box: Excel K97 = 311.19 × 5 × N_anchors
-  const wt_anchor_box = 311.19 * 5 * anchor_N_wb;
+  // (Anchor Strap Box removed from weight summary per revision.)
 
   // Top stiffener weight from section 5.8 (ts_wt readonly display)
   const topStiffWt = parseFloat(document.getElementById('ts_wt')?.value) || 0;
@@ -7446,8 +7453,13 @@ function computeWeightSummary() {
   const wt_ann_20 = wt_ann_tab2 * 1.2;   // K82 = L54·1.2
   const wt_bot_20 = wt_bot_tab2 * 1.2;   // K83 = L55·1.2
 
-  // Anchor straps (from compression ring)
-  const wt_anchor = wt_cr_anchor;
+  // Anchor straps — FOUNDATIONAL anchor strap per Excel '4_Anchor'!D15
+  //   D15 = Width · Thickness · N · 5 · 10⁻⁶ · ρ   (Tab 4A inputs)
+  // (Previously this row showed the roof compression-ring strap, wt_cr_anchor.)
+  const anc_W_mm = parseFloat(document.getElementById('anc_width')?.value)     || 120;
+  const anc_t_mm = parseFloat(document.getElementById('anc_thickness')?.value) || 16;
+  const anc_N    = parseFloat(document.getElementById('anc_number')?.value)    || 88;
+  const wt_anchor = anc_W_mm * anc_t_mm * anc_N * 5e-6 * rhoS;
 
   const s = (v, dp=1) => isNaN(v) || !isFinite(v) ? '—' : v.toFixed(dp);
 
@@ -7467,7 +7479,6 @@ function computeWeightSummary() {
   const domeFmt = isNaN(dome_area)||!isFinite(dome_area) ? '—' : dome_area.toFixed(2);
   const daEl = document.getElementById('w_res_dome_area'); if(daEl) daEl.textContent = domeFmt;
   setC('w_res_wt_roofliner',wt_roof_liner, 1);
-  setC('w_res_wt_anchor_box',wt_anchor_box, 1);
 
   // Summary
   setC('ws_shell',      shellWt, 1);
@@ -7485,12 +7496,11 @@ function computeWeightSummary() {
   setC('ws_deck',       wt_deck_total, 1);
   setC('ws_blanket',    wt_blanket, 1);
   setC('ws_perlite',    wt_perlite, 1);
-  setC('ws_anchor_box', wt_anchor_box, 1);
 
   const grandTotal = shellWt + stiffWt + topStiffWt + wt_ann_20 + wt_bot_20 + wt_anchor
                    + wt_TCP_total + wt_shell_liner + wt_bot_liner + wt_roof_liner
                    + wt_wep + wt_CR_total + wt_deck_total
-                   + wt_blanket + wt_perlite + wt_anchor_box;
+                   + wt_blanket + wt_perlite;
   setC('ws_grand', grandTotal, 0);
 
   // refresh Tank Graphic if visible
